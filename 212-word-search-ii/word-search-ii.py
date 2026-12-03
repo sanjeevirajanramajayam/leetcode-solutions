@@ -1,52 +1,51 @@
-class TrieNode:
-    def __init__(self):
-        self.children = [None] * 26
-        self.is_end = False
-
-class Trie:
-    def __init__(self):
-        self.root = TrieNode()
-    
-    def insert_word(self, word):
-        curr = self.root
-
-        for ch in word:
-            idx = ord(ch) - ord('a')
-            if not curr.children[idx]:
-                curr.children[idx] = TrieNode()
-            curr = curr.children[idx]
-        curr.is_end = True
-
 class Solution:
-    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:
+    def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:
         ROWS = len(board)
         COLS = len(board[0])
-        visit = set()
-        ans = set()
+        ans = []
 
-        trie = Trie()
-        root = trie.root
+        class TrieNode:
+            def __init__(self):
+                self.children = [None] * 26
+                self.isEnd = False
+
+        class Trie:
+            def __init__(self):
+                self.root = TrieNode()
+
+            def insert(self, word):
+                curr = self.root
+                for char in word:
+                    if curr.children[ord(char) - 97] is None:
+                        curr.children[ord(char) - 97] = TrieNode()
+                    curr = curr.children[ord(char) - 97]
+                curr.isEnd = True 
+        
+        t = Trie()
 
         for word in words:
-            trie.insert_word(word)
-        
-        def dfs(i, j, word, node):
-            if not(i >= 0 and i < ROWS and j >= 0 and j < COLS and (i, j) not in visit and node.children[ord(board[i][j]) - ord('a')] != None):
+            t.insert(word)
+                
+        def dfs(x, y, currentWord, visited, node):
+            if x < 0 or x >= ROWS or y < 0 or y >= COLS or (x, y) in visited:
                 return
-            
-            word += board[i][j]
-            node = node.children[ord(board[i][j]) - ord('a')]
-            if node.is_end:
-                ans.add(word)
-            visit.add((i, j))
-            dfs(i + 1, j, word, node)
-            dfs(i, j + 1, word, node)
-            dfs(i - 1, j, word, node)
-            dfs(i, j - 1, word, node)
-            visit.remove((i ,j))
 
+            if node.children[ord(board[x][y]) - 97] == None:
+                return
+            nonlocal ans 
+            visited.add((x, y))
+            currentWord += board[x][y]
+
+            if node.children[ord(board[x][y]) - 97].isEnd:
+                ans.append(currentWord)
+
+            dfs(x, y + 1, currentWord, visited, node.children[ord(board[x][y]) - 97] )
+            dfs(x, y - 1, currentWord, visited, node.children[ord(board[x][y]) - 97] )
+            dfs(x + 1, y,  currentWord , visited, node.children[ord(board[x][y]) - 97] )
+            dfs(x - 1, y,  currentWord, visited, node.children[ord(board[x][y]) - 97] )
+            visited.remove((x, y))
         for i in range(ROWS):
             for j in range(COLS):
-                dfs(i, j, "", root)
-
-        return list(ans)
+                visited = set()
+                dfs(i, j, "", visited, t.root)
+        return list(set(ans))
