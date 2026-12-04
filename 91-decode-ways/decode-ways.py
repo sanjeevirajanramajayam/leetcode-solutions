@@ -1,23 +1,21 @@
 class Solution:
     def numDecodings(self, s: str) -> int:
-
-        for i in range(len(s)):
-            if s[i] == '0':
-                if i - 1 >= 0:
-                    if s[i - 1] not in ('1', '2'):
-                        return 0
-                else:
-                    return 0
+        alpha = [str(i) for i in range(1, 27)]
+        alpha = set(alpha)
         @cache
-        def fn(i):
+        def fn(i, t):
+            # print(i, t)
+            # print(t)
             if i == len(s):
+                if t == "":
+                    return 0
                 return 1
-            ans = 0
-            for x in range(i, len(s)):
-                if int(s[i:x+1]) <= 26:
-                    # print(int(s[i:x+1]))
-                    # print(s[x], x)
-                    if int(s[i:x+1]) > 0 and s[i] != '0':
-                        ans += fn(x+1)
-            return ans
-        return fn(0)  
+            t += s[i]
+            # print(i, t)
+            if t in alpha:
+                split = fn(i + 1, "")
+                not_split = fn(i + 1, t)
+                return split + not_split
+            else:
+                return 0
+        return fn(0, "")
