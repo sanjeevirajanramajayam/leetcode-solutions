@@ -2,13 +2,15 @@ class Solution:
     def maxSlidingWindow(self, nums: list[int], k: int) -> list[int]:
         stack = deque([])
         ans = []
-        for i in range(len(nums)):
-            while stack and nums[i] >= nums[stack[-1]]:
+        for r in range(len(nums)):
+            while stack and nums[stack[-1]] <= nums[r]:
                 stack.pop()
-            while stack and i - k >= stack[0]:
+            
+            while stack and stack[0] <= r - k:
                 stack.popleft()
-            stack.append(i)
-            if i - k + 1 >= 0:
+
+            stack.append(r)
+            if r - k >= -1:
                 ans.append(nums[stack[0]])
-            # print(stack)
+            # print(r, stack)
         return ans
