@@ -8,13 +8,14 @@ class Solution:
         ans = float('inf')
         l = 0
         start = -1
+        chk = len(set(t))
         for r in range(len(s)):
             tempd[s[r]] = tempd.get(s[r], 0) + 1 
 
             if tempd[s[r]] == 0:
                 cnt += 1 
             # print(l, r, tempd, s[l:r+1], ans, start, cnt)
-            while cnt == len(set(t)):
+            while cnt == chk:
                 if (r - l + 1) < ans:
                     start = l
                     ans = min(ans, r - l + 1)
