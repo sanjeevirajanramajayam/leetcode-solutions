@@ -1,30 +1,27 @@
 class Solution:
     def minWindow(self, s: str, t: str) -> str:
-        freqMap = {}
-        
-        for i in t:
-            freqMap[i] = freqMap.get(i, 0) + 1
-        prevLen = len(freqMap)
-        l = 0
+        tempd = {}
         cnt = 0
+        for ch in t:
+            tempd[ch] = tempd.get(ch, 0) - 1
+        # print(tempd)
+        ans = float('inf')
+        l = 0
         start = -1
-        alen = float('inf')
         for r in range(len(s)):
-            freqMap[s[r]] = freqMap.get(s[r], 0) - 1
-            if freqMap[s[r]] == 0:
-                cnt += 1
-            # print(cnt, len(freqMap))
-            while cnt >= prevLen:
-                # print(s[l:r+1])
-                if cnt == prevLen:
-                    if alen > (r - l + 1):
-                        alen = (r - l + 1)        
-                        start = l
-                freqMap[s[l]] += 1
-                if freqMap[s[l]] > 0:
-                    cnt -= 1
+            tempd[s[r]] = tempd.get(s[r], 0) + 1 
+
+            if tempd[s[r]] == 0:
+                cnt += 1 
+            # print(l, r, tempd, s[l:r+1], ans, start, cnt)
+            while cnt == len(set(t)):
+                if (r - l + 1) < ans:
+                    start = l
+                    ans = min(ans, r - l + 1)
+                tempd[s[l]] -= 1 
+                if tempd[s[l]] < 0:
+                    cnt -= 1 
                 l += 1
-        # print(start, start + alen)
         if start == -1:
             return ""
-        return s[start:start+alen]
+        return s[start:start + ans]
