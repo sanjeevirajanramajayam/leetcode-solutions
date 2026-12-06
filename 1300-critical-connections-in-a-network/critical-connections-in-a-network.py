@@ -1,32 +1,28 @@
 class Solution:
     def criticalConnections(self, n: int, connections: list[list[int]]) -> list[list[int]]:
-        tin = [0] * n # when i touched you
-        time = 0
-        low = [0] * n # lowest apart from parent
+        tin = [0 for i in range(n)]
+        low = [0 for i in range(n)]
         adjList = [[] for i in range(n)]
-        for start, end in connections:
-            adjList[start].append(end)
-            adjList[end].append(start)
-        
-        visited = set([0])
+        timer = 0 
+        for a, b in connections:
+            adjList[a].append(b)
+            adjList[b].append(a)
+        visited = set()
         ans = []
-
         def dfs(node, parent):
-            nonlocal ans, time
-            tin[node] = low[node] = time
-            time += 1
+            nonlocal timer, ans
+            tin[node] = low[node] = timer 
+            timer += 1 
             visited.add(node)
-
             for nnode in adjList[node]:
                 if nnode == parent:
                     continue
-                
-                if nnode not in visited:
-                    dfs(nnode, node)
+                if nnode in visited:
                     low[node] = min(low[node], low[nnode])
-                    if low[nnode] > tin[node]:
-                        ans.append([node, nnode])   
                 else:
-                    low[node] = min(low[node], tin[nnode])
-        dfs(0, -1)
+                    dfs(nnode, node)
+                    if low[nnode] > tin[node]:
+                        ans.append([node, nnode])
+                    low[node] = min(low[node], low[nnode])
+        dfs(0, -1)  
         return ans
