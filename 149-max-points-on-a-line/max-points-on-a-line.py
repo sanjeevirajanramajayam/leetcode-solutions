@@ -1,17 +1,18 @@
 class Solution:
-    def maxPoints(self, points: List[List[int]]) -> int:
-        maxSlope = 0
-        for i in range(len(points)):
-            slopeMap = defaultdict(int)
-            x1, y1 = points[i]
-            for j in range(i + 1, len(points)):
-                x2, y2 = points[j]
-
-                if x1 == x2:
-                    slope = float('inf')
+    def maxPoints(self, points: list[list[int]]) -> int:
+        ans = 0 
+        for x1, y1 in points:
+            slopemap = defaultdict(set)
+            for x2, y2 in points:
+                slope = y2 - y1 
+                div = x2 - x1 
+                if div == 0:
+                    slopemap[(0, x1)].add((x1, y1))
+                    slopemap[(0, x1)].add((x2, y2))
+                    ans = max(ans, len(slopemap[(0, x1)]))
                 else:
-                    slope = (y2 - y1) / (x2 - x1)
-                
-                slopeMap[slope] += 1
-                maxSlope = max(maxSlope, slopeMap[slope])
-        return maxSlope + 1
+                    slopemap[slope / div].add((x1, y1))
+                    slopemap[slope / div].add((x2, y2))
+                    ans = max(ans, len(slopemap[slope / div]))
+        # print(slopemap)
+        return ans
