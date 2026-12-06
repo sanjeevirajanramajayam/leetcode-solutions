@@ -1,25 +1,28 @@
 class Solution:
     def countPaths(self, n: int, roads: list[list[int]]) -> int:
-        ways = [1 for i in range(n)]
         adjList = [[] for i in range(n)]
-        for startNode, endNode, dist in roads:
-            adjList[startNode].append((endNode, dist))
-            adjList[endNode].append((startNode, dist))
-        dist = [float('inf') for i in range(n)]
-        dist[0] = 0
-        pq = [(0, 0)]
 
+        for a, b, t in roads:
+            adjList[a].append([b, t])
+            adjList[b].append([a, t])
+        
+        # print(adjList)
+        dt = [float('inf') for i in range(n)]
+        dt[0] = 0
+        pq = [(0, 0)]
+        ways = [0 for i in range(n)]
+        ways[0] = 1
         while pq:
-            d, node = heapq.heappop(pq)
-            if d > dist[node]:
+            dist, node = heapq.heappop(pq)
+            if dist > dt[node]:
                 continue
-            for nnode, dt in adjList[node]:
-                if dist[node] + dt < dist[nnode]:
-                    dist[nnode] = dist[node] + dt
-                    heapq.heappush(pq, (dist[nnode], nnode))
+            for nnode, d in adjList[node]:
+                if dt[node] + d < dt[nnode]:
+                    dt[nnode] = dt[node] + d 
+                    heapq.heappush(pq, (dt[nnode], nnode))
                     ways[nnode] = ways[node]
-                elif dist[node] + dt == dist[nnode]:
+                elif dt[node] + d == dt[nnode]:
                     ways[nnode] += ways[node]
-        # print(dist)  
+        # print(dt)
         # print(ways)
-        return ways[-1] % (10**9 + 7)
+        return ways[-1] % (10 ** 9 + 7)
