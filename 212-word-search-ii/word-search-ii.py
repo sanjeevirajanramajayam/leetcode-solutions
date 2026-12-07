@@ -1,51 +1,45 @@
 class Solution:
     def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:
-        ROWS = len(board)
-        COLS = len(board[0])
-        ans = []
-
         class TrieNode:
             def __init__(self):
                 self.children = [None] * 26
                 self.isEnd = False
-
+        visited = set()
         class Trie:
             def __init__(self):
                 self.root = TrieNode()
-
+            
             def insert(self, word):
-                curr = self.root
-                for char in word:
-                    if curr.children[ord(char) - 97] is None:
-                        curr.children[ord(char) - 97] = TrieNode()
-                    curr = curr.children[ord(char) - 97]
+                curr = self.root 
+                for ch in word:
+                    if curr.children[ord(ch) - 97] == None:
+                        curr.children[ord(ch) - 97] = TrieNode()
+                    curr = curr.children[ord(ch) - 97] 
                 curr.isEnd = True 
-        
+        ROWS = len(board)
+        COLS = len(board[0])
         t = Trie()
-
+        words = set(words)
         for word in words:
             t.insert(word)
-                
-        def dfs(x, y, currentWord, visited, node):
-            if x < 0 or x >= ROWS or y < 0 or y >= COLS or (x, y) in visited:
+        ans = []
+        def dfs(i, j, node, currentWord):
+            nonlocal ans
+            if not (i >= 0 and i < ROWS and j >= 0 and j < COLS and node.children[(ord(board[i][j]) - 97)] is not None and (i, j) not in visited):
                 return
-
-            if node.children[ord(board[x][y]) - 97] == None:
-                return
-            nonlocal ans 
-            visited.add((x, y))
-            currentWord += board[x][y]
-
-            if node.children[ord(board[x][y]) - 97].isEnd:
+            
+            currentWord += board[i][j]
+            nnode = node.children[(ord(board[i][j]) - 97)]
+            if nnode.isEnd:
                 ans.append(currentWord)
-
-            dfs(x, y + 1, currentWord, visited, node.children[ord(board[x][y]) - 97] )
-            dfs(x, y - 1, currentWord, visited, node.children[ord(board[x][y]) - 97] )
-            dfs(x + 1, y,  currentWord , visited, node.children[ord(board[x][y]) - 97] )
-            dfs(x - 1, y,  currentWord, visited, node.children[ord(board[x][y]) - 97] )
-            visited.remove((x, y))
+                nnode.isEnd = False
+            visited.add((i, j))
+            dfs(i + 1, j, nnode, currentWord)
+            dfs(i, j + 1, nnode, currentWord)
+            dfs(i - 1, j, nnode, currentWord)
+            dfs(i, j - 1, nnode, currentWord)
+            visited.remove((i, j))
         for i in range(ROWS):
             for j in range(COLS):
-                visited = set()
-                dfs(i, j, "", visited, t.root)
-        return list(set(ans))
+                dfs(i, j, t.root, "")
+        return ans
