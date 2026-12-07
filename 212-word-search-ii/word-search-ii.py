@@ -1,45 +1,42 @@
 class Solution:
     def findWords(self, board: list[list[str]], words: list[str]) -> list[str]:
-        class TrieNode:
-            def __init__(self):
-                self.children = [None] * 26
-                self.isEnd = False
-        visited = set()
-        class Trie:
-            def __init__(self):
-                self.root = TrieNode()
-            
-            def insert(self, word):
-                curr = self.root 
-                for ch in word:
-                    if curr.children[ord(ch) - 97] == None:
-                        curr.children[ord(ch) - 97] = TrieNode()
-                    curr = curr.children[ord(ch) - 97] 
-                curr.isEnd = True 
-        ROWS = len(board)
-        COLS = len(board[0])
-        t = Trie()
-        words = set(words)
+        # Build Trie using nested dicts; store the full word at '#'
+        root = {}
         for word in words:
-            t.insert(word)
+            node = root
+            for ch in word:
+                node = node.setdefault(ch, {})
+            node["#"] = word
+
+        ROWS, COLS = len(board), len(board[0])
         ans = []
-        def dfs(i, j, node, currentWord):
-            nonlocal ans
-            if not (i >= 0 and i < ROWS and j >= 0 and j < COLS and node.children[(ord(board[i][j]) - 97)] is not None and (i, j) not in visited):
-                return
-            
-            currentWord += board[i][j]
-            nnode = node.children[(ord(board[i][j]) - 97)]
-            if nnode.isEnd:
-                ans.append(currentWord)
-                nnode.isEnd = False
-            visited.add((i, j))
-            dfs(i + 1, j, nnode, currentWord)
-            dfs(i, j + 1, nnode, currentWord)
-            dfs(i - 1, j, nnode, currentWord)
-            dfs(i, j - 1, nnode, currentWord)
-            visited.remove((i, j))
+
+        def dfs(i, j, parent):
+            ch = board[i][j]
+            curr = parent[ch]
+
+            # Found a complete word
+            if "#" in curr:
+                ans.append(curr.pop("#"))  # pop prevents duplicate entries
+
+            # Mark cell as visited in-place (faster than a visited set)
+            board[i][j] = "*"
+
+            for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                ni, nj = i + di, j + dj
+                if 0 <= ni < ROWS and 0 <= nj < COLS and board[ni][nj] in curr:
+                    dfs(ni, nj, curr)
+
+            # Restore cell
+            board[i][j] = ch
+
+            # Optimization: prune leaf nodes so we don't re-search dead paths
+            if not curr:
+                parent.pop(ch)
+
         for i in range(ROWS):
             for j in range(COLS):
-                dfs(i, j, t.root, "")
+                if board[i][j] in root:
+                    dfs(i, j, root)
+
         return ans
