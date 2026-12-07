@@ -1,11 +1,12 @@
 class Solution:
     def longestArithSeqLength(self, nums: list[int]) -> int:
-        dp = [{} for i in range(len(nums))]
-        longest = float('-inf')
+        diffmap = [{} for i in range(len(nums))]
+        ans = 0
         for i in range(len(nums)):
-            for j in range(i):
+            for j in range(0, i):
                 diff = nums[i] - nums[j]
-                dp[i][diff] = dp[j].get(diff, 1) + 1
-                longest = max(longest, dp[i][diff])
-        # print(dp)
-        return longest
+                diffmap[i][diff] = max(diffmap[i].get(diff, 0), diffmap[j].get(diff, 0) + 1)
+                # print(diffmap[i])
+                ans = max(diffmap[i][diff], ans)
+        # print(diffmap)
+        return ans + 1
