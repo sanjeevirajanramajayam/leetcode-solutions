@@ -1,4 +1,6 @@
 # Write your MySQL query statement below
-select temp2.product_id, COALESCE(p.new_price, 10) as price from (select product_id, max(change_date) as new_change_date, change_date from products  where change_date <= '2019-08-16' group by product_id) as temp join products p right join (select distinct product_id from products) as temp2
- on p.product_id = temp.product_id and p.change_date = temp.new_change_date and temp2.product_id = p.product_id
--- select distinct product_id from products
+select a.product_id, new_price as price from products a join (
+select product_id as product_id_2, max(change_date) as change_date_2 from Products where change_date <= "2019-08-16" group by product_id ) as b
+on a.product_id = b.product_id_2 and a.change_date = b.change_date_2
+union
+select product_id, 10 as price from products where product_id not in (select product_id from Products where change_date <= "2019-08-16" )
