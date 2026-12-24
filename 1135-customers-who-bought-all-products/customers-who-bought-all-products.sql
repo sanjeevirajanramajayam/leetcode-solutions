@@ -1,1 +1,2 @@
-select customer_id from (select *, count(distinct product_key) as temp from customer group by customer_id having temp = (select count(*) from product)) as p
+# Write your MySQL query statement below
+select customer_id from customer group by customer_id having count(distinct product_key) = (select count(*) from product)
