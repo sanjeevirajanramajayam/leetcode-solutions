@@ -1,2 +1,4 @@
 # Write your MySQL query statement below
-select s.user_id, COALESCE(ROUND(sum(action = 'confirmed')/count(*), 2), 0)  as confirmation_rate from Signups s left join confirmations c on s.user_id = c.user_id group by s.user_id
+select q.user_id, coalesce(confirmation_rate, 0) as confirmation_rate from
+(select user_id from Signups) as q left join
+(select user_id, round(sum(action = 'confirmed')/count(*),2) as confirmation_rate from confirmations group by user_id) as p on p.user_id = q.user_id
