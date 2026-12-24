@@ -1,4 +1,5 @@
 # Write your MySQL query statement below
+# Write your MySQL query statement below
 select requester_id as id, count(*) as num from (
 select requester_id from RequestAccepted 
 UNION ALL
