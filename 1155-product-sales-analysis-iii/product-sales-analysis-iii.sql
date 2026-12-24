@@ -1,2 +1,4 @@
 # Write your MySQL query statement below
-select s.product_id, d.first_year, quantity, price from sales s join (select product_id, min(year) as first_year from sales s group by product_id) as d on s.product_id = d.product_id and s.year = d.first_year
+select a.product_id, a.year as first_year, a.quantity, a.price from Sales a join(
+select product_id, min(year) as year from Sales group by product_id
+) b on a.year = b.year and a.product_id = b.product_id
