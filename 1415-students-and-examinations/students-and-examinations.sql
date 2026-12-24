@@ -1,2 +1,7 @@
 # Write your MySQL query statement below
-select s.student_id, s.student_name, su.subject_name, count(e.subject_name) as attended_exams from students s join subjects su left join examinations e on s.student_id = e.student_id and su.subject_name = e.subject_name group by su.subject_name, s.student_id order by s.student_id, su.subject_name
+select a.student_id, a.student_name, a.subject_name, COALESCE(cnt, 0) as attended_exams from
+(select * from students s join subjects su) as a
+left join 
+(select student_id, subject_name, count(*) as cnt from examinations group by student_id, subject_name) as b
+on a.student_id = b.student_id and a.subject_name = b.subject_name
+order by a.student_id, a.subject_name
