@@ -1,2 +1,2 @@
 # Write your MySQL query statement below
-select *, (case when p.x + p.y > p.z and p.x + p.z > p.y and p.y + p.z > p.x then "Yes" else "No" end) as triangle from triangle p
+select x, y, z, CASE WHEN (x + y <= z or y + z <= x or z + x <= y) THEN "No" ELSE "Yes" END as triangle from Triangle
