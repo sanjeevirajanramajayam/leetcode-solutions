@@ -1,2 +1,2 @@
 # Write your MySQL query statement below
-select DISTINCT a.num as ConsecutiveNums from LOGS a join LOGS b join LOGS c on a.num = b.num and b.num = c.num and  b.id = a.id + 1 and c.id = b.id + 1 
+select DISTINCT l.num as ConsecutiveNums from Logs l join Logs l2 join Logs l3 on l.id + 1 = l2.id  and l.num = l2.num and l2.id  + 1 = l3.id and l2.num = l3.num 
