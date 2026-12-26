@@ -1,12 +1,15 @@
 class Solution:
-    def rob(self, nums: List[int]) -> int:
+    def rob(self, nums: list[int]) -> int:
+        dp = []
+        n = len(nums)
         @cache
-        def fn(ind):
-            if ind >= len(nums):
+        def fn(i):
+            if i >= n:
                 return 0
-            
-            take = nums[ind] + fn(ind + 2)
-            not_take = fn(ind + 1)
-
+            take = 0
+            not_take = 0
+        
+            take = nums[i] + fn(i + 2)
+            not_take = fn(i + 1)
             return max(take, not_take)
         return fn(0)
