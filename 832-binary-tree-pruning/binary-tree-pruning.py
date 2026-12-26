@@ -6,19 +6,34 @@
 #         self.right = right
 class Solution:
     def pruneTree(self, root: TreeNode | None) -> TreeNode | None:
-        def postorder(root):
+        def dfs(root):
             if root == None:
-                return 
-            left = postorder(root.left)
-            right = postorder(root.right)
-            # print(root.val, left, right)
-            if left is None:
-                root.left = None 
-            if right is None:
+                return None 
+            
+            left = dfs(root.left)
+            right = dfs(root.right)
+
+            if left and right:
+                return True 
+            
+            if left:
                 root.right = None 
-            if right  or left  or root.val == 1:
-                return root 
-            elif left is False and right is False:
-                return None
-        return postorder(root)
-         
+                return True 
+            
+            if right:
+                root.left = None 
+                return True 
+            
+            if root.val == 1:
+                root.left = None 
+                root.right = None 
+                return True 
+            
+            if root.val == 0:
+                return False 
+            return True
+
+        if dfs(root):
+            return root 
+        else:
+            return None 
