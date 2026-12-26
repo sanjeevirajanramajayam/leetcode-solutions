@@ -5,19 +5,21 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def minDepth(self, root: Optional[TreeNode]) -> int:
-        def preorder(root):
-            if root == None:
-                return 0
-            left = float('inf')
-            right = float('inf')
-            if root.left:
-                left = preorder(root.left)
-            if root.right:
-                right = preorder(root.right)
+    def minDepth(self, root: TreeNode | None) -> int:
+        # ans = float('inf')
+        if not root:
+            return 0
+        def dfs(root):
+            # nonlocal ans
+            if not root:
+                return float('inf')
+            
             if not root.left and not root.right:
-                return 1
-
-            return 1 + min(left, right)
+                return 0
+            
+            left = 1 + dfs(root.left)
+            right = 1 + dfs(root.right)
         
-        return preorder(root)
+            return min(left, right)
+        
+        return 1 + dfs(root)
