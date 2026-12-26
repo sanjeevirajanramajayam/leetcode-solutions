@@ -10,21 +10,18 @@ class Node:
 
 class Solution:
     def connect(self, root: 'Optional[Node]') -> 'Optional[Node]':
-        curr = root
         if not root:
-            return
+            return root
+        curr = root 
         next = root.left
-        while curr and next:
-            next = curr.left
-            if curr.left:
-                curr.left.next = curr.right
-                print(curr.val, next.val)
-            while curr.next:
-                if curr.right:
-                    curr.right.next = curr.next.left
-                curr = curr.next
-                if curr.left:
-                    curr.left.next = curr.right
-            curr = next
 
+        while curr and next:
+            # if curr.right:
+            curr.left.next = curr.right
+            while curr.next:
+                curr.right.next = curr.next.left
+                curr = curr.next
+                curr.left.next = curr.right
+            curr = next 
+            next = curr.left
         return root
