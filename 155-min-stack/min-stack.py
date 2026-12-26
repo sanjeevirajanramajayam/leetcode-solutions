@@ -1,46 +1,29 @@
-class MinStack(object):
+class MinStack:
 
     def __init__(self):
         self.stack = []
-        self.min = float('inf')
+        self.minVal = float('inf')
 
-    def push(self, value):
-        """
-        :type value: int
-        :rtype: None
-        """
-        if not self.stack:
-            self.min = value
-            self.stack.append(value)
+    def push(self, value: int) -> None:
+        if self.stack == []:
+            self.stack.append([value, value])
+            self.minVal = value 
         else:
-            if value < self.min:
-                self.stack.append(2 * value - self.min) 
-                self.min = value
-            else:
-                self.stack.append(value)
+            self.stack.append([value, min(value, self.minVal)])
+            if self.minVal > value:
+                self.minVal = value 
 
-    def pop(self):
-        """
-        :rtype: None
-        """
-        if self.stack[-1] < self.min:
-            self.min = - (self.stack[-1] - 2*self.min)
+    def pop(self) -> None:
         self.stack.pop()
-        
+        if self.stack:
+            self.minVal = self.stack[-1][1]        
 
-    def top(self):
-        """
-        :rtype: int
-        """
-        if self.stack[-1] < self.min:
-            return self.min
-        return self.stack[-1]
+    def top(self) -> int:
+        return self.stack[-1][0]
 
-    def getMin(self):
-        """
-        :rtype: int
-        """
-        return self.min
+    def getMin(self) -> int:
+        return self.minVal
+
 
 # Your MinStack object will be instantiated and called as such:
 # obj = MinStack()
