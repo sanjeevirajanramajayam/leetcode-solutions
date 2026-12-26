@@ -1,45 +1,20 @@
 class TrieNode:
     def __init__(self):
-        self.isEnd = False
         self.children = [None] * 26
+        self.isEnd = False
 
 class Trie:
     def __init__(self):
         self.root = TrieNode()
-
-    def insert_word(self, word):
+    
+    def insert(self, word):
         curr = self.root
         for ch in word:
-            if curr.children[ord(ch) - ord('a')] is None:
-                curr.children[ord(ch) - ord('a')] = TrieNode()
-            curr = curr.children[ord(ch) - ord('a')]
+            if curr.children[ord(ch) - 97] is None:
+                curr.children[ord(ch) - 97] = TrieNode()
+            curr = curr.children[ord(ch) - 97]
         curr.isEnd = True
-
-    def search_word(self, word):
-        def dfs(node, index):
-            # print(index)
-            # print(node, index)
-            if index == len(word):
-                return node.isEnd
-
-            if word[index] == '.':
-                for x in range(26):
-                    if node.children[x]:
-                        if dfs(node.children[x], index + 1) is True:
-                            return True
-                return False
-            else:
-                curr = node
-                for idx in range(index, len(word)):
-                    ch = word[idx]
-                    if ch == '.':
-                        return dfs(curr, idx)
-                    elif curr.children[ord(ch) - ord('a')] is None:
-                        return False
-                    else:
-                        curr = curr.children[ord(ch) - ord('a')]
-                return curr.isEnd
-        return dfs(self.root, 0)
+    
 
 class WordDictionary:
 
@@ -47,10 +22,44 @@ class WordDictionary:
         self.trie = Trie()
 
     def addWord(self, word: str) -> None:
-        self.trie.insert_word(word)
+        self.trie.insert(word)
 
     def search(self, word: str) -> bool:
-        return self.trie.search_word(word)
+        curr = self.trie.root
+        for i, ch in enumerate(word):
+            if ch == '.':
+                for ch in range(97, 97+26):
+                    # print(chr(ch))
+                    if curr.children[ch - 97] is not None:
+                        if self.dfs(i + 1, curr.children[ch - 97], word):
+                            return True
+                return False
+            elif curr.children[ord(ch) - 97] is None:
+                return False 
+            else:
+                curr = curr.children[ord(ch) - 97] 
+        return curr.isEnd
+    
+    def dfs(self, i, curr, word):
+        # print(i, curr, word)
+        if i == len(word) and curr.isEnd:
+            return True
+        elif i == len(word):
+            return False
+        # if curr and word[i] != '.':
+            # print("word[i]",curr.children[ord(word[i]) - 97])
+
+        if word[i] == '.':
+            for ch in range(97, 97+26):
+                # print(ch - 97)
+                if curr.children[ch - 97] is not None:
+                    if self.dfs(i + 1, curr.children[ch - 97], word):
+                        return True
+        elif curr.children[ord(word[i]) - 97] is None:
+            return False
+        else:
+            return self.dfs(i + 1, curr.children[ord(word[i]) - 97], word)
+        return False
 
 
 # Your WordDictionary object will be instantiated and called as such:
