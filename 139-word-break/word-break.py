@@ -1,13 +1,19 @@
 class Solution:
-    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
-        dictionary = set(wordDict)
+    def wordBreak(self, s: str, wordDict: list[str]) -> bool:
         @cache
-        def fn(ind):
-            if ind == len(s):
-                return True
-            for i in range(ind, len(s)):
-                if s[ind:i + 1] in dictionary: 
-                    if fn(i + 1) is True:
-                        return True
+        def fn(i, curr):
+            # print(i, curr)
+            if i == len(s):
+                if curr in wordDict:
+                    return True
+                return False
+            if curr in wordDict:
+                if fn(i + 1, s[i]) is True:
+                    return True 
+            # print(i)
+            if fn(i + 1, curr + s[i]):
+                return True 
             return False
-        return fn(0)
+            
+        return fn(0, "")
+            
