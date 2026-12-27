@@ -1,18 +1,18 @@
-class Solution(object):
-    def combinationSum(self, nums, target):
-        """
-        :type candidates: List[int]
-        :type target: int
-        :rtype: List[List[int]]
-        """
-        ans=[]
-        def fn(ind, currSum, arr):
+class Solution:
+    def combinationSum(self, candidates: list[int], target: int) -> list[list[int]]:
+        ans = []
+        def fn(i, currSum, arr):
+            nonlocal ans
+            if i == len(candidates):
+                return
+            if currSum > target:
+                return 
             if currSum == target:
-                ans.append(arr[:])
-                return True
+                ans.append(arr)
+                return
             
-            for i in range(ind, len(nums)):
-                if currSum + nums[i] <= target:
-                    fn(i, currSum + nums[i], arr + [nums[i]])
+            fn(i, currSum + candidates[i], arr + [candidates[i]])
+            fn(i + 1, currSum, arr)
+
         fn(0, 0, [])
         return ans
