@@ -1,22 +1,18 @@
 class Solution:
-    def combinationSum3(self, k: int, n: int) -> List[List[int]]:
-        visited = [0 for i in range(10)]
+    def combinationSum3(self, k: int, n: int) -> list[list[int]]:
+        visited = set()
         ans = []
-        def fn(left, currSum, arr):
-            # print(left, currSum, arr)
-            if left == k:
+        def fn(start, taken, currSum, arr):
+            nonlocal ans
+            if taken == k:
                 if currSum == n:
-                    ans.append(arr[:])  
-                return
-            start = 1
-            if arr != []:
-                start = arr[-1]
+                    ans.append(arr)
+                return 
             for i in range(start, 10):
-                if visited[i] == 0:
-                    if currSum + i <= n:
-                        visited[i] = 1
-                        fn(left + 1, currSum + i, arr + [i])
-                    visited[i] = 0
-            
-        fn(0, 0, [])
+                if i not in visited:
+                    visited.add(i)
+                    fn(i, taken + 1, currSum + i, arr + [i])
+                    visited.remove(i)
+
+        fn(1, 0, 0, [])
         return ans
