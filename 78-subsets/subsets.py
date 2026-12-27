@@ -1,11 +1,14 @@
 class Solution:
-    def subsets(self, nums: List[int]) -> List[List[int]]:
+    def subsets(self, nums: list[int]) -> list[list[int]]:
         ans = []
-        def fn(ind, arr):
-            if ind == len(nums):
-                ans.append(tuple(arr[:]))
-                return
-            fn(ind + 1, arr)
-            fn(ind + 1, arr + [nums[ind]])
+
+        def fn(i, arr):
+            nonlocal ans 
+            if i == len(nums):
+                ans.append(arr[:])
+                return 
+            fn(i + 1, arr + [nums[i]])
+            fn(i + 1, arr)
+
         fn(0, [])
         return ans
