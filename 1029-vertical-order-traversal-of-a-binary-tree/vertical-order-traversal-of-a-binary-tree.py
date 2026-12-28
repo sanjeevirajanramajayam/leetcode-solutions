@@ -1,41 +1,39 @@
 # Definition for a binary tree node.
-# class TreeNode(object):
+# class TreeNode:
 #     def __init__(self, val=0, left=None, right=None):
 #         self.val = val
 #         self.left = left
 #         self.right = right
-class Solution(object):
-    def verticalTraversal(self, root):
-        """
-        :type root: Optional[TreeNode]
-        :rtype: List[List[int]]
-        """
-        
-        if root == None:
-            return []
-        
-        nodeList = []
-
-        def levelOrder(root):
-            queue = deque([(root, 0, 0)])
-            while queue:
-                size = len(queue)
-                for i in range(size):
-                    node, row, col = queue.popleft()
-                    nodeList.append((node.val, row, col))
-                    if node.left:
-                        queue.append((node.left, row + 1, col - 1))
-                    if node.right:
-                        queue.append((node.right, row + 1, col + 1))
-        levelOrder(root)
-        nodeList = sorted(nodeList, key= lambda x: (x[2], x[1], x[0]))
+class Solution:
+    def verticalTraversal(self, root: TreeNode | None) -> list[list[int]]:
+        q = deque([(root, 0, 0)]) 
         ans = []
-        prevCol = float('inf')
-        for i in range(len(nodeList)):
-            if prevCol != nodeList[i][2]:
-                ans.append([])
-                prevCol = nodeList[i][2]
-            ans[-1].append(nodeList[i][0])
-        
-        return ans
-                
+        while q:
+            ans.append([])
+            for _ in range(len(q)):
+                node, row, col = q.popleft()
+                ans[-1].append((node, row, col))
+                if node.left:
+                    q.append((node.left, row + 1, col - 1))
+                if node.right:
+                    q.append((node.right, row + 1, col + 1))
+        newAns = []
+        for x in ans:
+            for y in x:
+                newAns.append(y)
+        ans = newAns[:]
+        # for x in ans:
+            # for y
+        # for x in ans:
+            # print(x)
+        ans.sort(key=lambda x: (x[2], x[1], x[0].val))
+        # for x in ans:
+        # print([(y[0].val, y[1], y[2]) for y in ans])
+        res = []
+        col = float('-inf')
+        for x in ans:
+            if x[2] != col:
+                col = x[2]
+                res.append([])
+            res[-1].append(x[0].val)
+        return res
