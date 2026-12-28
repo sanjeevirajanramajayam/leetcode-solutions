@@ -1,62 +1,41 @@
 # Definition for a binary tree node.
-# class TreeNode(object):
+# class TreeNode:
 #     def __init__(self, x):
 #         self.val = x
 #         self.left = None
 #         self.right = None
 
-class Solution(object):
-    def distanceK(self, root, target, k):
-        """
-        :type root: TreeNode
-        :type target: TreeNode
-        :type k: int
-        :rtype: List[int]
-        """
-        self.lookingFor = -1
+class Solution:
+    def distanceK(self, root: TreeNode, target: TreeNode, k: int) -> List[int]:
         parentMap = {}
-        def preOrder(root):
+        startNode = None
+        def preorder(root, parent):
+            nonlocal parentMap, startNode
             if root == None:
                 return None
-            
             if root.val == target.val:
-                self.lookingFor = root
-            
-            if root.right:
-                parentMap[root.right] = root
-            
-            if root.left:
-                parentMap[root.left] = root
-            
-            preOrder(root.left)
-            preOrder(root.right)
+                startNode = root
+            if parent != -1:
+                parentMap[root] = parent 
+            preorder(root.left, root)
+            preorder(root.right, root)
         
-        preOrder(root)
-
-        # print([[key.val, parentMap[key].val] for key in parentMap])
-
-        queue = deque([self.lookingFor])
-        visited = set([self.lookingFor])
-        c = 0
-
-        while queue:
-            if c == k:
-                break
-            c += 1 
-
-            size = len(queue)
-            for i in range(size):
-                node = queue.popleft()
-                if node.right and node.right not in visited:
-                    queue.append(node.right)
-
-                if node.left and node.left not in visited:
-                    queue.append(node.left)
-
+        preorder(root, -1)
+        # print(startNode.val)
+        q = deque([startNode])
+        visited = set([startNode])
+        while q and k > 0:
+            for _ in range(len(q)):
+                node = q.popleft()
                 if node in parentMap and parentMap[node] not in visited:
-                    queue.append(parentMap[node])
-                
-                visited.add(node)
-        
-        return [x.val for x in queue]
-                
+                    q.append(parentMap[node])
+                    visited.add(parentMap[node])
+                if node.left and node.left not in visited:
+                    q.append(node.left)
+                    visited.add(node.left)
+                if node.right and node.right not in visited:
+                    q.append(node.right)
+                    visited.add(node.right)
+                # print([x.val for x in q])
+            k -= 1
+        return ([x.val for x in q])
