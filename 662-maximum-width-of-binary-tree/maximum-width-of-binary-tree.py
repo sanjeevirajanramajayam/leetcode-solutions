@@ -5,24 +5,30 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def widthOfBinaryTree(self, root: Optional[TreeNode]) -> int:
-        queue = deque([(root, 0)])
-        ans = 1
-        while queue:
-            qLen = len(queue)
-            for _ in range(qLen):
-                node, i = queue.popleft()
+    def widthOfBinaryTree(self, root: TreeNode | None) -> int:
+        q = deque([(root, 0)]) 
+        ans = []
+        while q:
+            ans.append([])
+            for _ in range(len(q)):
+                node, ind = q.popleft()
+                ans[-1].append((node, ind))
                 if node.left:
-                    queue.append((node.left, 2 * i + 1))
+                    q.append((node.left, 2* ind + 1))
                 if node.right:
-                    queue.append((node.right, 2*i + 2))
+                    q.append((node.right, 2*ind + 2))
+        # print([(x[0].val, x[1]) for x in ans])
+        # print(ans)
+        res = 0
+        for level in ans:
             mini = float('inf')
             maxi = float('-inf')
+            for node, ind in level:
+                # print(node.val, ind)
+                mini = min(mini, ind)
+                maxi = max(maxi, ind)
 
-            for i in range(len(queue)):
-                mini = min(mini, queue[i][1])
-                maxi = max(maxi, queue[i][1])
+            res = max(res, maxi - mini)
+        
 
-            ans = max(ans, maxi - mini + 1)
-        return ans
-            
+        return res + 1
