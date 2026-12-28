@@ -1,41 +1,38 @@
 class Solution:
-    def shortestCommonSupersequence(self, str1: str, str2: str) -> str:
-        dp = [[0 for i in range(len(str2) + 1)] for i in range(len(str1) + 1)]
-        ans = ""
-        for i in range(len(str1) - 1, -1, -1):
-            for j in range(len(str2) - 1, -1, -1):
-                if i == len(str1):
-                    dp[i][j] = 0
-                    continue
-                if j == len(str2):
-                    dp[i][j] = 0
-                    continue
-                # print(i, j)
-                if str1[i] == str2[j]:
-                    dp[i][j] = 1 + dp[i + 1][j + 1]
-                else:
-                    dp[i][j] = max(dp[i + 1][j] , dp[i][j + 1])
-        i = 0
-        j = 0
+    def shortestCommonSupersequence(self, text1: str, text2: str) -> str:
+        dp = [[0 for j in range(len(text2) + 1)] for i in range(len(text1) + 1)]
 
-        while i < len(str1) and j < len(str2):
-            if str1[i] == str2[j]:
-                ans += str1[i]
-                i += 1
-                j += 1
-            elif dp[i + 1][j] > dp[i][j + 1]:
-                ans += str1[i]
-                i += 1
+        for i in range(1, len(text1) + 1):
+            for j in range(1, len(text2) + 1):
+                if text1[i - 1] == text2[j - 1]:
+                    dp[i][j] = 1 + dp[i - 1][j - 1]
+                else:
+                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+        print("      " + "  ".join(text2))
+        newText1 = " " + text1 
+        for x in range(len(dp)):
+            print(newText1[x], dp[x])
+        r = len(text1) 
+        c = len(text2)
+        s = ""
+        while r > 0 and c > 0:
+            print(r, c, s)
+            if text1[r - 1] == text2[c - 1]:
+                s += text1[r - 1]
+                r -= 1
+                c -= 1 
             else:
-                ans += str2[j]
-                j += 1
-        
-        while i < len(str1):
-            ans += str1[i]
-            i += 1
-        
-        while j < len(str2):
-            ans += str2[j]
-            j += 1
-        
-        return ans
+                if dp[r - 1][c] > dp[r][c - 1]:
+                    s += text1[r - 1]
+                    r -= 1 
+                else:
+                    s += text2[c - 1]
+                    c -= 1 
+        # print(r, c, s)
+        while r > 0:
+            s += text1[r - 1]
+            r -= 1
+        while c > 0:
+            s += text2[c - 1]
+            c -= 1
+        return s[::-1]
