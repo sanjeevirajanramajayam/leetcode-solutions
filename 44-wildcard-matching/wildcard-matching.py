@@ -3,20 +3,18 @@ class Solution:
         @cache
         def fn(i, j):
             if i < 0:
-                for k in range(j, -1, -1):
+                for k in range(0, j + 1):
                     if p[k] != '*':
                         return False 
-                return True
-
+                return True 
+            
             if j < 0:
                 return i < 0
-
-            if s[i] == p[j]:
-                return fn(i - 1, j - 1)
-            elif p[j] == '?':
+            
+            if s[i] == p[j] or p[j] == '?':
                 return fn(i - 1, j - 1)
             elif p[j] == '*':
-                return fn(i - 1, j) or fn(i, j - 1)
-            else:
-                return False
+                return fn(i, j - 1) or fn(i - 1, j)
+            return False
+        
         return fn(len(s) - 1, len(p) - 1)
