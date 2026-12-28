@@ -5,9 +5,9 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:
+    def isSameTree(self, p: TreeNode | None, q: TreeNode | None) -> bool:
         def isSame(p, q):
-            if p == None or q == None:
-                return p == q
+            if p is None or q is None:
+                return  p == q 
             return p.val == q.val and isSame(p.left, q.left) and isSame(p.right, q.right)
         return isSame(p, q)
