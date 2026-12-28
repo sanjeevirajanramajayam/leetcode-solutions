@@ -7,28 +7,28 @@
 
 class Solution:
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
-        def fn(node):
-            if node == None:
+        def fn(root):
+            if not root:
                 return 
-            if node.val == p.val:
-                return node 
-            
-            if node.val == q.val:
-                return node 
-            left = fn(node.left)
-            right = fn(node.right)
+
+            if root.val == p.val:
+                return root 
+
+            if root.val == q.val:
+                return root 
+
+            left = fn(root.left)
+            right = fn(root.right)
 
             if left and right:
-                return node 
-            
-            if left:
+                return root
+
+            if not left:
+                return right 
+
+            if not right:
                 return left 
             
-            if right:
-                return right 
-            
-
-        ans = fn(root)
-        if ans:
-            return ans
-        # return fn(root).val
+            return 
+        
+        return fn(root)
