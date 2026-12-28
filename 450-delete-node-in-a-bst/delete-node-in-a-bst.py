@@ -8,27 +8,26 @@ class Solution:
     def deleteNode(self, root: TreeNode | None, key: int) -> TreeNode | None:
         def fn(node, key):
             if node == None:
-                return None 
-            
-            if node.val > key:
-                node.left = fn(node.left, key)
-            elif node.val < key:
+                return 
+            # print(node.val, key)
+            if key > node.val:
                 node.right = fn(node.right, key)
+            elif key < node.val:
+                node.left = fn(node.left, key)
             else:
-                if not node.left and not node.right:
-                    return None 
-                if node.left and not node.right:
-                    return node.left 
-                if node.right and not node.left:
+                if node.right and node.left:
+                    curr = node.right
+                    while curr.left:
+                        curr = curr.left
+                    temp = curr.val 
+                    node.right = fn(node.right, curr.val)
+                    node.val = temp
+                    return node
+                elif node.left:
+                    return node.left
+                elif node.right:
                     return node.right 
-                
-                sucessor = node.right 
-                while sucessor.left:
-                    sucessor = sucessor.left
-                
-                node.val = sucessor.val
-                # print(fn(sucessor, sucessor.val))
-                node.right = fn(node.right, sucessor.val)
-                return node
+                else:
+                    return
             return node
         return fn(root, key)
