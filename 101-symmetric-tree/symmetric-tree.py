@@ -5,10 +5,9 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def isSymmetric(self, root: Optional[TreeNode]) -> bool:
+    def isSymmetric(self, root: TreeNode | None) -> bool:
         def isSame(p, q):
-            if p == None or q == None:
-                return p == q
-            # print(p.val, q.val)
+            if p is None or q is None:
+                return  p == q 
             return p.val == q.val and isSame(p.left, q.right) and isSame(p.right, q.left)
         return isSame(root.left, root.right)
