@@ -1,13 +1,15 @@
 class Solution:
-    def maxSumAfterPartitioning(self, arr: List[int], k: int) -> int:
+    def maxSumAfterPartitioning(self, arr: list[int], k: int) -> int:
         @cache
-        def fn(i):
-            if i == len(arr):
+        def fn(ind):
+            if ind == len(arr):
                 return 0
-            ans = float('-inf')
+            currMax = float('-inf')
             maxi = float('-inf')
-            for j in range(i, min(i + k, len(arr))):
-                maxi = max(maxi, arr[j])
-                ans = max(maxi * (j - i + 1) + fn(j + 1), ans)
-            return ans 
+            for j in range(ind, min(len(arr), ind + k)):
+                currMax = max(currMax, arr[j])
+                # print(arr[ind:j + 1], (j - ind + 1) * currMax, fn(j + 1))
+                maxi = max(maxi, (j - ind + 1) * currMax + fn(j + 1))
+            return maxi
+
         return fn(0)
