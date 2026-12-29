@@ -1,15 +1,21 @@
 class Solution:
-    def maxProfit(self, prices: List[int]) -> int:
-        dp = [[-1] * 2 for i in range(len(prices) + 1) ]
-        def fn(ind, buy):
-            if ind >= len(prices):
-                return 0
-            if dp[ind][buy] != -1:
-                return dp[ind][buy]
-            if buy == 0:
-                dp[ind][buy] = max(-prices[ind] + fn(ind + 1, 1), fn(ind + 1, 0))
-                return dp[ind][buy]
+    def maxProfit(self, prices: list[int]) -> int:
+        @cache
+        def fn(ind, holding, cnt):
+            # print(ind, holding)
+
+            if ind == len(prices):
+                return 0 
+            
+            if cnt == True:
+                return fn(ind + 1, holding, False)
+            
+            if holding:
+                take = prices[ind] + fn(ind + 1, not holding, True)
             else:
-                dp[ind][buy] = max(prices[ind] + fn(ind + 2, 0), fn(ind + 1, 1))
-                return dp[ind][buy]
-        return fn(0, 0)
+                take = -prices[ind] + fn(ind + 1, not holding, cnt)
+            not_take = fn(ind + 1, holding, cnt)
+
+            return max(take, not_take)
+
+        return fn(0, False, False)
