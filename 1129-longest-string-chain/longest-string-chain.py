@@ -1,27 +1,29 @@
 class Solution:
-    def longestStrChain(self, words: List[str]) -> int:
-        dp = [1 for i in range(len(words))]
-        words.sort(key=len)
-        def compare(s1, s2):
-            # print(s1, s2)
-            if len(s1) + 1 != len(s2):
+    def longestStrChain(self, words: list[str]) -> int:
+        def pCheck(pre, curr):
+            if len(curr) != len(pre) + 1:
                 return False
             i = 0
+            skipped = False 
             j = 0
-            while j < len(s2):
-                if i < len(s1) and s1[i] == s2[j]:
+            # print("check", pre, curr)
+            while i < len(curr) and j < len(pre):
+                if curr[i] == pre[j]:
+                    j += 1
                     i += 1
-                    j += 1
                 else:
-                    j += 1
-            
-            if i == len(s1) and j == len(s2):
-                return True
-            return False
-
+                    i += 1 
+                # print(i, j)
+            return j >= len(pre)
+        
+        # print(pCheck("a", "ab"))
+        # print(pCheck("a", "b"))
+        dp = [1 for i in range(len(words))]
+        words.sort(key=lambda x: len(x))
         for i in range(len(words)):
             for j in range(0, i):
-                if compare(words[j], words[i]) and dp[j] + 1 > dp[i]:
-                    dp[i] = dp[j] + 1
-
+                # print(words[j], words[i], pCheck(words[j], words[i]))
+                if pCheck(words[j], words[i]):
+                    dp[i] = max(dp[i], dp[j] + 1)
+        # print(dp)
         return max(dp)
