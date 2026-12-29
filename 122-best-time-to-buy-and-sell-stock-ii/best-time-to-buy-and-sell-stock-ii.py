@@ -1,13 +1,17 @@
 class Solution:
-    def maxProfit(self, prices: List[int]) -> int:
-        front = [0, 0]
-        curr = [-1, -1]
+    def maxProfit(self, prices: list[int]) -> int:
+        @cache
+        def fn(ind, holding):
+            # print(ind, holding)
+            if ind == len(prices):
+                return 0 
+            
+            if holding:
+                take = prices[ind] + fn(ind + 1, not holding)
+            else:
+                take = -prices[ind] + fn(ind + 1, not holding)
+            not_take = fn(ind + 1, holding)
 
-        for ind in range(len(prices) - 1, -1, -1):
-            for buy in range(2):
-                if buy == 0:
-                    curr[buy] = max(-prices[ind] + front[ 1], front[0])
-                else:
-                    curr[buy] = max(prices[ind] + front[0], front[1])
-            front = curr[:]
-        return curr[0]
+            return max(take, not_take)
+
+        return fn(0, False)
