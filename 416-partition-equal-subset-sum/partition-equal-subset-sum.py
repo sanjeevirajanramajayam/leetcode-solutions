@@ -1,16 +1,24 @@
 class Solution:
     def canPartition(self, arr: List[int]) -> bool:
-        @cache
-        def fn(ind, target):
-            if target == 0:
-                return True
+        if sum(arr) % 2 == 1:
+            return False
 
-            if ind == 0:
-                return arr[0] == target
+        target = sum(arr) // 2
+        dp = [[False for i in range(target + 1)] for j in range(len(arr))] 
+        # print(dp)
 
-            if arr[ind] <= target and fn(ind - 1, target - arr[ind]):
-                return True
+        for i in range(len(arr)):
+            dp[i][0] = True 
+        
+        for j in range(target + 1):
+            if j == arr[0]:
+                dp[0][j] = True
 
-            return fn(ind - 1, target)
+        for i in range(1, len(arr)):
+            for j in range(target, 0, -1):
+                if arr[i] <= j and dp[i - 1][j - arr[i]]:
+                    dp[i][j] = True 
+                else:
+                    dp[i][j] = dp[i - 1][j]
 
-        return fn(len(arr) - 1, sum(arr) / 2)
+        return dp[len(arr) - 1][sum(arr) // 2]
