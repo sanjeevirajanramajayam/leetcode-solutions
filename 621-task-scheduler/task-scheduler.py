@@ -1,25 +1,23 @@
-class Solution(object):
-    def leastInterval(self, tasks, n):
-        """
-        :type tasks: List[str]
-        :type n: int
-        :rtype: int
-        """
-        counter = {}
-        for task in tasks:
-            counter[task] = counter.get(task, 0) + 1
-        maxHeap = [-x for x in counter.values()]
-        queue = deque()
-        heapq.heapify(maxHeap)
+class Solution:
+    def leastInterval(self, tasks: list[str], n: int) -> int:
+        tk = Counter(tasks)
+        heap = []
+        queue = deque([])
+        for x in tk:
+            heap.append(-tk[x])
+        heapq.heapify(heap)
         time = 0
-        while maxHeap or queue:
-            time += 1
-            if maxHeap:
-                task = -heapq.heappop(maxHeap)
-                if task - 1 > 0:   
-                    queue.append((task - 1, time + n))
+        while heap or queue:
 
-            if queue and queue[0][1] == time:
-                task, _ = queue.popleft()
-                heapq.heappush(maxHeap, -task)
+            while queue and queue[0][1] <= time:
+                heapq.heappush(heap, -queue[0][0]) 
+                queue.popleft()
+            time += 1 
+
+            if heap:
+                work = heapq.heappop(heap)
+                work = -work
+                if work - 1 > 0:
+                    queue.append((work - 1, time + n ))
+            # print(time, heap, queue)
         return time
