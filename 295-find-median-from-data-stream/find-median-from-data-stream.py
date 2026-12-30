@@ -1,25 +1,31 @@
 class MedianFinder:
 
     def __init__(self):
-        self.smallNums = []
-        self.bigNums = []
-    def addNum(self, num: int) -> None:
-        heapq.heappush(self.smallNums, -num)
-        if self.smallNums and self.bigNums and self.bigNums[0] < -self.smallNums[0]:
-            small = -heapq.heappop(self.smallNums)
-            large = heapq.heappop(self.bigNums)
+        self.small = [] # maxHeap
+        self.big = [] # minHeap
 
-            heapq.heappush(self.smallNums, -large)
-            heapq.heappush(self.bigNums, small)
-        if len(self.smallNums) > len(self.bigNums) + 1:
-            heapq.heappush(self.bigNums, -heapq.heappop(self.smallNums))
+    def addNum(self, num: int) -> None:
+        heapq.heappush(self.small,  -1 * num)
+
+        if self.small and self.big and self.big[0] < -1 * self.small[0]:
+            val = heapq.heappop(self.small)
+            heapq.heappush(self.big, -val)
+        
+        if len(self.small) > len(self.big) + 1:
+            val = heapq.heappop(self.small)
+            heapq.heappush(self.big, -val)
+        
+        if len(self.big) > len(self.small) + 1:
+            val = heapq.heappop(self.big)
+            heapq.heappush(self.small, -val)
+
 
     def findMedian(self) -> float:
-        if len(self.smallNums) > len(self.bigNums):
-            return -self.smallNums[0]
-
-        return (-self.smallNums[0] + self.bigNums[0]) / 2
-
+        if len(self.small) > len(self.big):
+            return -self.small[0]
+        if len(self.big) > len(self.small):
+            return self.big[0]
+        return (-self.small[0] + self.big[0]) / 2
 
 # Your MedianFinder object will be instantiated and called as such:
 # obj = MedianFinder()
