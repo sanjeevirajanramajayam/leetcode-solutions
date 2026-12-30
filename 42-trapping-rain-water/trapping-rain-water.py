@@ -1,21 +1,18 @@
 class Solution:
-    def trap(self, height: list[int]) -> int:
-        l = 0
-        r = len(height) - 1
-        ans = 0
-        leftMax = 0
-        rightMax = 0
-        while l < r:
-            if height[l] < height[r]:
-                if height[l] < leftMax:
-                    ans += leftMax - height[l]
-                else:
-                    leftMax = height[l]
-                l += 1
-            else:
-                if height[r] < rightMax:
-                    ans += rightMax - height[r]
-                else:
-                    rightMax = height[r]
-                r -= 1
+    def trap(self, nums: list[int]) -> int:
+        prefixMax = [0] 
+        suffixMax = [0]
+        for i in range(len(nums)):
+            prefixMax.append(max(prefixMax[-1], nums[i]))
+        # print(prefixMax)
+        for i in range(len(nums) - 1, -1, -1):
+            suffixMax.append(max(suffixMax[-1], nums[i]))
+        suffixMax = suffixMax[::-1]
+        # print(suffixMax)
+
+        ans = 0 
+
+        for i in range(len(nums)):
+            if prefixMax[i] > nums[i] and suffixMax[i] > nums[i]:
+                ans += min(prefixMax[i], suffixMax[i]) - nums[i]
         return ans
