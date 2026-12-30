@@ -1,18 +1,20 @@
 class Solution:
-    def numberOfSubarrays(self, nums: List[int], k: int) -> int:
-        def lessThanK(k):
-            l = 0
+    def numberOfSubarrays(self, nums: list[int], k: int) -> int:
+        def atMost(k):
             if k < 0:
                 return 0
-            oddCnt = 0
             ans = 0
+            l = 0
+            oddCount = 0 
             for r in range(len(nums)):
                 if nums[r] % 2 == 1:
-                    oddCnt += 1
-                while oddCnt > k:
+                    oddCount += 1 
+                
+                while oddCount > k:
                     if nums[l] % 2 == 1:
-                        oddCnt -= 1
+                        oddCount -= 1
                     l += 1
-                ans += (r - l + 1)
+                if oddCount <= k:
+                    ans += r - l + 1 
             return ans
-        return lessThanK(k) - lessThanK(k - 1)
+        return atMost(k) - atMost(k - 1)
