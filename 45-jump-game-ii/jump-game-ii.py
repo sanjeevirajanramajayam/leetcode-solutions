@@ -1,19 +1,14 @@
 class Solution:
     def jump(self, nums: list[int]) -> int:
-        l = 0
-        r = nums[0]
-        if len(nums) == 1:
-            return 0
-        jumps = 1
+        l = 0 
+        r = 0 
+        jumps = 0
         while r < len(nums) - 1:
-            # print(l, r)
-            newR = r
+            maxi = r
             for k in range(l, r + 1):
-                # print("k + ", k + nums[k])
-                newR = max(newR, k + nums[k])
-            # print("newR", newR)
-            jumps += 1
-            l = r
-            r = newR
-            # print(l, r)
+                maxi = max(k + nums[k], maxi)
+            # print(maxi)
+            l = r + 1 
+            r = maxi
+            jumps += 1 
         return jumps
