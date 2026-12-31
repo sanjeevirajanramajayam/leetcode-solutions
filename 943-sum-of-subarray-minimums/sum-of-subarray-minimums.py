@@ -1,42 +1,31 @@
-class Solution(object):
-    def sumSubarrayMins(self, arr):
-        """
-        :type arr: List[int]
-        :rtype: int
-        """
-        def psee(arr):
-            stack = []
-            psee = []
-            for i in range(len(arr)):
-                while stack and arr[stack[-1]] > arr[i]:
-                    stack.pop()
-                if not stack:
-                    psee.append(-1)
-                else:
-                    psee.append(stack[-1])
-                stack.append(i)
-            # print(psee)
-            return psee
-        def nse(arr):
-            stack = []
-            nse = [0] * len(arr)
-            for i in range(len(arr) - 1, -1, -1):
-                while stack and arr[stack[-1]] >= arr[i]:
-                    stack.pop()
-                if not stack:
-                    nse[i] = len(arr)
-                else:
-                    nse[i] = (stack[-1])
-                stack.append(i)
-            # print(nse)
-            return nse
-        nse = nse(arr)
-        psee = psee(arr)
-        # print(nse, psee)
+class Solution:
+    def sumSubarrayMins(self, h: list[int]) -> int:
+        pse = [0 for i in range(len(h))]
+        nse = [0 for i in range(len(h))]
+
+        stack = []
+        for i in range(len(h)):
+            while stack and h[stack[-1]] >= h[i]:
+                stack.pop()
+            if stack:
+                pse[i] = stack[-1]
+            else:
+                pse[i] = -1 
+            stack.append(i)
+
+        stack = []
+        for i in range(len(h) - 1, -1, -1):
+            while stack and h[stack[-1]] > h[i]:
+                stack.pop()
+            if stack:
+                nse[i] = stack[-1]
+            else:
+                nse[i] = len(h) 
+            stack.append(i)
         ans = 0
-        for i in range(len(arr)):
-            left = i - psee[i]
-            right = nse[i] - i
-            ans += (left * right) * arr[i]
-            # print(left, right, ans, psee[i], nse[i], i)
-        return ans % (10 ** 9 + 7)
+        # print(nse, pse)
+        for i in range(len(h)):
+            right = nse[i] - i 
+            left = i - pse[i]
+            ans = (ans + (((right * left)  % (10 ** 9 + 7) ) * h[i])  % (10 ** 9 + 7) )  % (10 ** 9 + 7) 
+        return ans % (10 ** 9 + 7) 
