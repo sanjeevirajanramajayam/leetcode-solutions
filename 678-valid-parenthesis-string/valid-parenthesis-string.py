@@ -1,23 +1,19 @@
-class Solution(object):
-    def checkValidString(self, s):
-        """
-        :type s: str
-        :rtype: bool
-        """
-        min_val = 0
-        max_val = 0
+class Solution:
+    def checkValidString(self, s: str) -> bool:
+        minLeft = 0 
+        maxLeft = 0
         for i in range(len(s)):
-            if s[i] == '(':
-                min_val += 1
-                max_val += 1
-            elif s[i] == ')':
-                min_val -= 1
-                max_val -= 1
+            if s[i] == "(":
+                minLeft += 1 
+                maxLeft += 1
+            elif s[i] == ")":
+                minLeft -= 1 
+                maxLeft -= 1 
             else:
-                min_val -= 1
-                max_val += 1
-            if min_val < 0:
-                min_val = 0
-            if max_val < 0:
-                return False
-        return min_val == 0
+                minLeft -= 1 
+                maxLeft += 1 
+            if minLeft < 0:
+                minLeft = 0 
+            if maxLeft < 0:
+                return False 
+        return 0 in range(minLeft, maxLeft + 1)
