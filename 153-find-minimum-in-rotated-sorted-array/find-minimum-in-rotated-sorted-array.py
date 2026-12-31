@@ -1,15 +1,15 @@
 class Solution:
-    def findMin(self, nums: List[int]) -> int:
-        low = 0
-        high = len(nums) - 1
-        ans = float('inf')
+    def findMin(self, arr: list[int]) -> int:
+        low = 0 
+        high = len(arr) - 1
+        mini = float('inf')
         while low <= high:
-            # print(low, high)
             mid = (low + high) // 2
-            if nums[low] <= nums[mid]:
-                ans = min(ans, nums[low])
+            print(low, mid, high)
+            if arr[low] <= arr[mid]:
+                mini = min(mini, arr[low])
                 low = mid + 1
-            elif nums[mid] <= nums[high]:
-                ans = min(ans, nums[mid])
+            elif arr[mid] <= arr[high]:
+                mini = min(mini, arr[mid])
                 high = mid - 1
-        return ans
+        return mini
