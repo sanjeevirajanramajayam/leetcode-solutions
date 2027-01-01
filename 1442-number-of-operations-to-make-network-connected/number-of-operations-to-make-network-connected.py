@@ -1,47 +1,42 @@
 class Solution:
     def makeConnected(self, n: int, connections: list[list[int]]) -> int:
         class DSU:
-            def __init__(self, n):
-                self.n = n
+            def __init__(self):
                 self.parent = [i for i in range(n)]
-                self.rank = [1 for i in range(n)]
-                self.extra = 0
-            
-            def find_parent(self, node):
-                if node == self.parent[node]:
+                self.size = [1 for i in range(n)]
+
+            def findUParent(self, node):
+                if self.parent[node] == node:
                     return node 
-                self.parent[node] = self.find_parent(self.parent[node])
+                self.parent[node] = self.findUParent(self.parent[node])
                 return self.parent[node]
             
             def union(self, x, y):
-                rX = self.find_parent(x)
-                rY = self.find_parent(y)
+                if self.findUParent(x) == self.findUParent(y):
+                    return 1
+                
+                ux = self.findUParent(x)
+                uy = self.findUParent(y)
 
-                if rX == rY:
-                    self.extra += 1
+                if self.size[ux] > self.size[uy]:
+                    self.parent[uy] = ux 
+                    self.size[uy] += self.size[ux]
+                elif self.size[ux] < self.size[uy]:
+                    self.parent[ux] = uy 
+                    self.size[ux] += self.size[uy]
                 else:
-                    if self.rank[rX] > self.rank[rY]:
-                        self.rank[rX] += 1
-                        self.parent[rY] = rX
-                    elif self.rank[rY] > self.rank[rX]:
-                        self.rank[rY] += 1
-                        self.parent[rX] = rY
-                    else:
-                        self.rank[rX] += 1
-                        self.parent[rY] = rX
-
-        dsu = DSU(n)
-
-        for start, end in connections:
-            dsu.union(start, end)
-        
-        # print(dsu.extra)
-        # print(dsu.parent)
-        components = 0
+                    self.parent[ux] = uy 
+                    self.size[ux] += self.size[uy]
+                return 0
+        dsu = DSU()
+        extra = 0
+        for a, b in connections:
+            extra += dsu.union(a, b)
+        cnt = 0 
         for i in range(len(dsu.parent)):
             if i == dsu.parent[i]:
-                components += 1
-        if dsu.extra >= components - 1:
-            return components - 1
+                cnt += 1 
+        if extra >= cnt - 1:
+            return cnt - 1 
         else:
             return -1
