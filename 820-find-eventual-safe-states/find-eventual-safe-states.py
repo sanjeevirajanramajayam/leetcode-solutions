@@ -1,33 +1,21 @@
-class Solution(object):
-    def eventualSafeNodes(self, graph):
-        """
-        :type graph: List[List[int]]
-        :rtype: List[int]
-        """
-
-        res = []
-        graph_new = [[] for i in range(len(graph))]
-        inDegree = [0 for i in range(len(graph))]
-
+class Solution:
+    def eventualSafeNodes(self, graph: list[list[int]]) -> list[int]:
+        newAdj = [[] for i in range(len(graph))]
+        inorder = [0 for i in range(len(graph))]
         for i in range(len(graph)):
             for j in graph[i]:
-                graph_new[j].append(i)
-                inDegree[i] += 1
-        
+                newAdj[j].append(i)
+                inorder[i] += 1 
         queue = deque([])
-        
-        for i in range(len(graph)):
-            if inDegree[i] == 0:
+        for i in range(len(inorder)):
+            if inorder[i] == 0:
                 queue.append(i)
-
-        topo_sort = []
-        
+        ans = []
         while queue:
             node = queue.popleft()
-            topo_sort.append(node)
-            for i in graph_new[node]:
-                inDegree[i] -= 1
-                if inDegree[i] == 0:
-                    queue.append(i)
-
-        return sorted(topo_sort)
+            ans.append(node)
+            for nnode in newAdj[node]:
+                inorder[nnode] -= 1
+                if inorder[nnode] == 0:
+                    queue.append(nnode)
+        return sorted(ans)
